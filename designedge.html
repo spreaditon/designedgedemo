@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta http-equiv="Content-Security-Policy">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>DesignEdge - Contact Us</title>
+    <link rel="icon" type="image/png" href="img/favicon.png">
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+<header class="nav-header">
+    <nav class="main-nav" aria-label="Main navigation">
+        <div class="logo">
+            <a href="#" aria-label="DesignEdge home">
+                <img src="img/logo_home.png" alt="DesignEdge logo">
+                <span class="logo-text">DesignEdge</span>
+            </a>
+        </div>
+        <button class="mobile-menu-toggle" aria-label="Toggle mobile menu" aria-expanded="false" aria-controls="main-menu">☰</button>
+        <ul class="nav-items" id="main-menu" role="menubar">
+            <li class="dropdown" role="none">
+                <a href="#" role="menuitem" aria-haspopup="true" aria-expanded="false" aria-controls="home-submenu">Home</a>
+                <ul class="dropdown-content" id="home-submenu" role="menu" aria-label="Home submenu">
+                    <li role="none"><a href="#" role="menuitem">About Us</a></li>
+                    <li role="none"><a href="#" role="menuitem">Team</a></li>
+                    <li role="none"><a href="#" role="menuitem">Mission</a></li>
+                </ul>
+            </li>
+            <li role="none"><a href="#" role="menuitem">Services</a></li>
+            <li role="none"><a href="#" role="menuitem">Projects</a></li>
+            <li role="none"><a href="#" role="menuitem">Blog</a></li>
+            <li role="none"><a href="#" role="menuitem">Page</a></li>
+            <li role="none"><a href="#" role="menuitem">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+<main>
+    <div class="panel-container">
+        <div class="left-panel">
+            <div class="home-image-container">
+                <div class="home-image" role="img" aria-label="Professional business person in modern office setting"></div>
+                <div class="home-badge">
+                    <div class="badge-top">
+                        <img class="trophy-badge" src="img/badge.png" alt="Trophy">
+                        <div class="twenty-plus">20+</div>
+                    </div>
+                    <div class="years-text">Years of Experiences</div>
+                </div>
+            </div>
+        </div>
+        <div class="right-panel">
+            <div class="contact-form-container">
+                <h1>Contact Us</h1>
+                <form id="contact-form" action="#" method="post" aria-label="Contact form">
+                    <input type="hidden" name="csrf-token" id="csrf-token" value="random-demo-token-123">
+                    <div class="input-column-container">
+                        <div class="input-column">
+                            <label for="name" class="sr-only">Full Name</label>
+                            <input type="text" id="name" name="name" placeholder="Full Name" maxlength="100" required aria-required="true" aria-describedby="name-error">
+                        </div>
+                        <div class="input-column">
+                            <label for="email" class="sr-only">Email Address</label>
+                            <input type="email" id="email" name="email" placeholder="Email" required aria-required="true" aria-describedby="email-error">
+                        </div>
+                    </div>
+                    <div class="input-column">
+                        <label for="services" class="sr-only">Select Service</label>
+                        <select class="services-select" id="services" name="services" aria-label="Select a service" aria-describedby="services-error">
+                            <option value="" disabled selected>Services</option>
+                            <option value="1">Design</option>
+                            <option value="2">Organize</option>
+                            <option value="3">Enhance</option>
+                            <option value="4">Share</option>
+                            <option value="5">Develop</option>
+                        </select>
+                    </div>
+                    <div class="input-column-container">
+                        <div class="input-column">
+                            <label for="date" class="sr-only">Date</label>
+                            <input type="date" id="date" name="date" required aria-required="true" aria-describedby="date-error">
+                        </div>
+                        <div class="input-column">
+                            <label for="time" class="sr-only">Time</label>
+                            <input type="time" id="time" name="time" required aria-required="true" aria-describedby="time-error">
+                        </div>
+                    </div>
+                    <div class="input-column">
+                        <label for="message" class="sr-only">Message</label>
+                        <textarea id="message" name="message" placeholder="Message" aria-describedby="message-help" rows="4"></textarea>
+                        <div id="message-help" class="sr-only">Optional: Provide a message</div>
+                    </div>
+                    <button type="submit" aria-describedby="submit-help">Send Now</button>
+                    <div id="submit-help" class="sr-only">Submit your contact form to schedule an appointment</div>
+
+                    <!-- error messages for validation -->
+                    <div id="name-error" class="sr-only" role="alert" aria-live="polite"></div>
+                    <div id="email-error" class="sr-only" role="alert" aria-live="polite"></div>
+                    <div id="services-error" class="sr-only" role="alert" aria-live="polite"></div>
+                    <div id="date-error" class="sr-only" role="alert" aria-live="polite"></div>
+                    <div id="time-error" class="sr-only" role="alert" aria-live="polite"></div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="contact-dialog-container hidden">
+        <button class="contact-dialog-close-x" id="contact-dialog-close-x" aria-label="Close dialog">×</button>
+        <div class="contact-dialog">
+            <h1 class="contact-dialog-header">Appointment Scheduled</h1>
+            <div class="contact-dialog-content">
+                <div class="dialog-row">
+                    <div class="column field-name">Full Name</div>
+                    <div class="column field-value" id="contact-dialog-name"></div>
+                </div>
+                <div class="dialog-row">
+                    <div class="column field-name">Email</div>
+                    <div class="column field-value" id="contact-dialog-email"></div>
+                </div>
+                <div class="dialog-row">
+                    <div class="column field-name">Services</div>
+                    <div class="column field-value" id="contact-dialog-services"></div>
+                </div>
+                <div class="dialog-row">
+                    <div class="column field-name">Date</div>
+                    <div class="column field-value" id="contact-dialog-date"></div>
+                </div>
+                <div class="dialog-row">
+                    <div class="column field-name">Time</div>
+                    <div class="column field-value" id="contact-dialog-time"></div>
+                </div>
+                <div class="dialog-row">
+                    <div class="column field-name">Message</div>
+                    <div class="column field-value" id="contact-dialog-message"></div>
+                </div>
+            </div>
+            <div class="contact-dialog-footer"><button id="contact-dialog-close">Back to Home</button></div>
+        </div>
+    </div>
+    <script src="js/designedgemachine.js"></script>
+</main>
+</body>
+</html>
