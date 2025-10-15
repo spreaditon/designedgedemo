@@ -678,4 +678,8 @@ a:focus-visible {
         align-items: start;
         box-sizing: border-box;
     }
+
+    .contact-dialog {
+        width: 90%;
+    }
 }
